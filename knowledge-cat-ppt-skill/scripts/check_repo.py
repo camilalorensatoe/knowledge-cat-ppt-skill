@@ -152,7 +152,9 @@ def main() -> int:
     warnings: list[str] = []
 
     for rel in REQUIRED_FILES:
-        if not (ROOT / rel).exists():
+        # Repo-level files (.github, .gitignore, .gitattributes) live one level up,
+        # because the skill itself sits in a subfolder of the repository.
+        if not ((ROOT / rel).exists() or (ROOT.parent / rel).exists()):
             errors.append(f"Missing required file: {rel}")
 
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip() if (ROOT / "VERSION").exists() else ""
